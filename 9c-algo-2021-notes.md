@@ -131,7 +131,7 @@ def bfs(start):
                 queue.append(nxt)
         steps += 1
 ```
-**Topological sort** = BFS with in-degree: enqueue all `indegree==0`, on pop decrement neighbors, enqueue when their indegree hits 0. Cycle if output count < node count.
+**Topological sort** = BFS with in-degree: enqueue all `indegree==0`, on pop decrement neighbors, enqueue when their indegree hits 0. Cycle if output count &lt; node count.
 *Gotcha:* snapshot `len(queue)` before the inner loop (Java: `size = queue.size()`).
 *Complexity:* `O(V + E)`.
 
@@ -1126,7 +1126,7 @@ Read your own `Algo.html` two sections — they're your personal failure modes, 
 
 #### 🎯 Coding Style 即职业素养（"大家来找茬"点评）
 
-- 二元运算符两边加空格，单元运算符不加。例：a + b、>=、<= 两边加；负号 -1、Java 的 !、C++ 的 ++ 不加。Python 中 : 左不加右加；, 左不加右加。
+- 二元运算符两边加空格，单元运算符不加。例：a + b、>=、&lt;= 两边加；负号 -1、Java 的 !、C++ 的 ++ 不加。Python 中 : 左不加右加；, 左不加右加。
 - 函数间空行只能恰好一行（不能没有，也不能多行）。
 - 空格/缩进看似鸡毛蒜皮，却体现职业素养：大厂提交代码要过 coding style 自动检查（lint）；你是否"正规军"出身，面试官一眼能看出。
 - 变量命名要有意义：用 left/right 而非 L/R；切忌 A/B/helper 这种。曾有 CS 前四名校毕业生写了 10 重循环用 a,b,c…命名，代码正确但风格太烂，不会给过。
@@ -1290,7 +1290,7 @@ class Solution:
 #### 🎯 划考点：面试算法 ≠ 算法
 
 - 别看《算法导论》（太理论、伪代码）、别看普林斯顿算法公开课（很多不考）。基础弱可看《Cracking the Coding Interview》。
-- 判断口诀：带人名的算法都不考。灰色不考（出现概率 < 千分之一）：Manacher、Morris、KMP、红黑树/平衡 BST、KD-Tree、B/B+ 树、希尔排序、跳跃表、网络流、最短路（Dijkstra/Floyd/SPFA）、最小生成树（Kruskal/Prim）。
+- 判断口诀：带人名的算法都不考。灰色不考（出现概率 &lt; 千分之一）：Manacher、Morris、KMP、红黑树/平衡 BST、KD-Tree、B/B+ 树、希尔排序、跳跃表、网络流、最短路（Dijkstra/Floyd/SPFA）、最小生成树（Kruskal/Prim）。
 - 红色考得多（颜色越深越高频）：拓扑排序（可用 BFS，超高性价比）、二分法（不止排序数组找 target，"二分答案"很难，整节课讲）、哈希表、Two Sum/双指针、分治、堆/优先队列、DFS、BFS、二叉树/链表。
 - 难度演进：2013~14 看书即可 → 2015~16 刷 100~200 题 → 2017~18 刷 200~300 题（DFS/DP 越来越难）→ 2019+ 建议 250~300 题。
 - 题量结构：约 70~80% medium + 10% hard + 10% easy；核心精力放 medium，别花太多时间刷 hard / easy。
@@ -1373,7 +1373,7 @@ def levelOrder(root):
 - 为什么用队列(Queue)而不是栈(Stack)? 栈是后进先出，模拟一遍会发现访问顺序变成「竖着走」(1→3→8…)，那是 DFS 不是 BFS。BFS 必须横着一层层来，所以要 Queue。
 - Python deque vs Queue：用 collections.deque（普通双向链表，可当队列）。大写 Queue 有加锁，效率低。Java 用普通 Queue(底层 LinkedList)；C++ 用 queue。
 - 分层与否的区别就是中间这层 for 循环：去掉它就是不分层的 BFS（每次只 pop 一个点），访问顺序仍是 BFS。「由点及面/连通块」不需要分层，可省这层循环。
-- Java/C++ 坑：必须先 size = queue.size() 再 for，不能写 for(i=0;i<queue.size();i++)——size 在循环中会变。
+- Java/C++ 坑：必须先 size = queue.size() 再 for，不能写 for(i=0;i&lt;queue.size();i++)——size 在循环中会变。
 - 为什么 Python 可直接 for i in range(len(queue))? range 在循环开始时就一次性确定了迭代次数（len(queue) 只调用一次），不像 C++ 每次都重新求值结束条件。
 - 本题无需 visited：二叉树是父子单向关系（可看作有向图），儿子的儿子不可能变回自己，不存在环。
 
@@ -1736,7 +1736,7 @@ def alienOrder(words):
 
 ### 第3章 · 二分法 Binary Search — Video 3
 
-*一套「start+1<end」通用模板打天下，从找位置到二分答案的四重境界 —— 二分不一定要排序数组。*
+*一套「start+1&lt;end」通用模板打天下，从找位置到二分答案的四重境界 —— 二分不一定要排序数组。*
 
 
 #### 🎯 THEME · 二分法的四重境界 (令狐冲 · 课程版本6.1)
@@ -1750,10 +1750,10 @@ def alienOrder(words):
 
 #### 🧩 第一境界 · 通用二分模板（4大要点）
 
-- 要点1 — 循环条件 start + 1 < end：不要写 start <= end 或 start < end。这两种在 Last Position of Target 会死循环（反例 nums=[1,1], target=1）。用 start+1<end 退出时 start 与 end 一定相邻（start+1==end），永不死循环。
+- 要点1 — 循环条件 start + 1 &lt; end：不要写 start &lt;= end 或 start &lt; end。这两种在 Last Position of Target 会死循环（反例 nums=[1,1], target=1）。用 start+1&lt;end 退出时 start 与 end 一定相邻（start+1==end），永不死循环。
 - 要点2 — 循环外补判断：退出后剩两个相邻数 nums[start]、nums[end]，再用两个 if 判断谁是答案。找 first 先判 start 再判 end；找 last 先判 end 再判 start。这步不可省。
 - 要点3 — 防溢出 mid = start + (end - start) / 2：C++/Java 必须这么写，避免 start+end 整型溢出（如都接近 2^31-1）。Python 直接 (start+end)//2 即可（自带高精度，不会溢出；写成 Java 那种反显得不懂 Python）。
-- 要点4 — mid 不加1不减1：三种情况 <, ==, > 分开写（== 不一定往哪走：找 first 往左、找 last 往右）。start=mid / end=mid 即可，不写 mid±1。这叫“保守型编程”——少费脑细胞证明边界、避免手滑写错，多算一个 O(1) 不影响复杂度。
+- 要点4 — mid 不加1不减1：三种情况 &lt;, ==, > 分开写（== 不一定往哪走：找 first 往左、找 last 往右）。start=mid / end=mid 即可，不写 mid±1。这叫“保守型编程”——少费脑细胞证明边界、避免手滑写错，多算一个 O(1) 不影响复杂度。
 
 
 #### Q · Classical / First / Last Position of Target (LintCode #457/#14/#458, Easy)
@@ -1786,7 +1786,7 @@ def firstPosition(nums, target):
 
 **复杂度**: 时间 O(logn) / 空间 O(1)。
 
-- Last Position 是检验模板正确性的试金石：start<end/start<=end 在此死循环。
+- Last Position 是检验模板正确性的试金石：start&lt;end/start&lt;=end 在此死循环。
 - == 分支决定方向：first→end=mid，last→start=mid。
 
 
@@ -1824,7 +1824,7 @@ def searchBigSortedArray(reader, target):
 
 **题目**: 升序数组 A、target、k，返回离 target 最近的 k 个数（按距离升序，距离相同取较小者）。要求 **O(log n + k)**。
 
-**思路**: 不能用 heap（建堆 O(n) 就超了）。两步：① 二分找分界线 —— right = 第一个 >= target 的位置（OOXX：左边 <target 是 O，右边 >=target 是 X），left = right-1；② 从分界线向两侧用**双指针**，每次比较 left、right 谁更接近 target，更近的出列并移动指针，循环 k 次。这是“OOXX 模型”的典型应用（最后一个圈 + 第一个叉）。
+**思路**: 不能用 heap（建堆 O(n) 就超了）。两步：① 二分找分界线 —— right = 第一个 >= target 的位置（OOXX：左边 &lt;target 是 O，右边 >=target 是 X），left = right-1；② 从分界线向两侧用**双指针**，每次比较 left、right 谁更接近 target，更近的出列并移动指针，循环 k 次。这是“OOXX 模型”的典型应用（最后一个圈 + 第一个叉）。
 
 ```python
 def kClosestNumbers(A, target, k):
@@ -1857,7 +1857,7 @@ def isLeftCloser(A, target, left, right):
 **复杂度**: 时间 O(log n + k) / 空间 O(1)（不含输出）。
 
 - 关键写法心法：主函数先写完（像 BFS 一层层），子函数（二分细节）留到最后——避免钻进二分后忘了主线思路。“当下记得的事当下做。”
-- 两侧不可能同时越界，因为 k <= n。
+- 两侧不可能同时越界，因为 k &lt;= n。
 - 提高可读性靠拆子函数：findUpperClosest / isLeftCloser 各司其职。
 
 
@@ -1895,7 +1895,7 @@ def mountainSequence(nums):
 
 **题目**: 升序数组循环移动若干位后（如 4,5,1,2,3），找最小值。
 
-**思路**: 画出来是“两段上升”。最小值=右段第一个数。判断 mid 在左段还是右段：**跟最后一个数 nums[end] 比**（slide 明确标注：First position <= Last Number；WRONG: 跟 First Number 比）。`nums[mid] > nums[end]` → mid 在左段，最小值在右，`start=mid`；否则 `nums[mid] <= nums[end]` → mid 在右段，`end=mid`。
+**思路**: 画出来是“两段上升”。最小值=右段第一个数。判断 mid 在左段还是右段：**跟最后一个数 nums[end] 比**（slide 明确标注：First position &lt;= Last Number；WRONG: 跟 First Number 比）。`nums[mid] > nums[end]` → mid 在左段，最小值在右，`start=mid`；否则 `nums[mid] <= nums[end]` → mid 在右段，`end=mid`。
 
 ```python
 def findMin(nums):
@@ -1912,7 +1912,7 @@ def findMin(nums):
 
 **复杂度**: 时间 O(logn) / 空间 O(1)。
 
-- 为何不跟 First Number 比：反例 1,2,3,4,5（rotate 0 位也是合法 rotated sorted array，sorted⊂rotated），用 < nums[0] 会找不到、返回 -1。必须用 <= nums[end] 保证有解。
+- 为何不跟 First Number 比：反例 1,2,3,4,5（rotate 0 位也是合法 rotated sorted array，sorted⊂rotated），用 &lt; nums[0] 会找不到、返回 -1。必须用 &lt;= nums[end] 保证有解。
 - Follow-up：有重复怎么办？（slide 第23页）反例 [1,1,1,...,1] 里藏一个 0 → 最坏必须看遍每个位置，无法保证 O(logn)。考点是能否想到这个最坏例子，不是写代码！（middle/left/right 全是1时不知往哪边，只能两边都走 = 退化成分治 O(n)。）
 
 
@@ -2011,7 +2011,7 @@ def sqrt(x):
 
 **复杂度**: 时间 O(logx) / 空间 O(1)。
 
-- 验证函数即 mid*mid <= x：圈(可行/偏小)往右，叉(偏大)往左。
+- 验证函数即 mid*mid &lt;= x：圈(可行/偏小)往右，叉(偏大)往左。
 
 
 #### Q · Wood Cut (LintCode #183, Hard)
@@ -2049,7 +2049,7 @@ def getPieces(L, length):                  # 验证函数
 
 - 抄书问题 Copy Books（LintCode #437）：典型二分答案。
 - Find the Smallest Divisor Given a Threshold（LeetCode #1283）：二分除数。
-- 不用除法算 A÷B：二分 x，找最大 x 使 x*B <= A → 即整除结果。高精度除法常用「高精度乘法 + 二分」实现（慢一点但可行）。
+- 不用除法算 A÷B：二分 x，找最大 x 使 x*B &lt;= A → 即整除结果。高精度除法常用「高精度乘法 + 二分」实现（慢一点但可行）。
 
 
 #### 🔗 相关练习（slide 第30页，多为常考但部分非二分）
@@ -2062,7 +2062,7 @@ def getPieces(L, length):                  # 验证函数
 
 #### 📌 第3章 核心要点 (must-remember)
 
-- 一套模板打天下：start+1<end + start+(end-start)/2 + 三分支() + 循环外补判 + 不加1不减1。Last Position 是验证模板的反例。
+- 一套模板打天下：start+1&lt;end + start+(end-start)/2 + 三分支() + 循环外补判 + 不加1不减1。Last Position 是验证模板的反例。
 - 判二分靠复杂度倒推：比 O(n) 更优、无 factor/prime 关键词 → 几乎必是 O(logn) 二分（破刀式）。题面 sorted array 只是提示，要想清二分的是哪条分界线。
 - 四重境界：① 通用模板 ② OOXX 找首/末位置 ③ 保留一半（可乱序，Search Rotated / Find Peak）④ 二分答案（在输出集合二分 + 验证偏大偏小，Sqrt/WoodCut）。
 - 二分本质 = 每次去掉无解的一半、只走一边 → 才能 O(logn)；与分治（两边都走、O(n)）区别在此，与是否递归无关。二分递归深度仅 logn，绝不 Stack Overflow。
@@ -2299,7 +2299,7 @@ class Solution:
 **复杂度**: 全部 O(n) 时间 / O(h) 空间。
 
 - 遍历法解 LCA（塔扬算法的一步，了解即可）：做一次 DFS 遍历（既非纯先序也非纯后序），每次首访和每次回到该节点都记录一次，得到欧拉序列并标注每点深度。求 A、B 的 LCA = 在序列中 A 与 B 之间出现的「深度最浅 / 最高」的那个节点（绕过去必经的最高点）。很难想到，听懂最好，听不懂没关系。
-- 实用技巧：若 ListNode 没定义比较函数又想丢进 heapq，可 ListNode.__lt__ = lambda x, y: x.val < y.val 覆盖比较，后面 Merge K Sorted Lists 会用到。
+- 实用技巧：若 ListNode 没定义比较函数又想丢进 heapq，可 ListNode.__lt__ = lambda x, y: x.val &lt; y.val 覆盖比较，后面 Merge K Sorted Lists 会用到。
 
 
 #### 📂 第二类考察形态：二叉树结构变化
@@ -2413,8 +2413,8 @@ class Solution:
 
 **Follow up · 二叉树经常被增删改，如何优化 kthSmallest？**
 
-- 在 TreeNode 里加一个 counter 记录「以该节点为根的子树节点个数」（也可用 HashMap<TreeNode,Integer>）；增删查改时不断更新受影响节点的 counter。
-- kthSmallest 用类似 Quick Select：比如左子树有 10 个、右子树 20 个，要找第 15 小，由「左 < 中 ≤ 右」知一定在右边，直接去右边、跳过左边。
+- 在 TreeNode 里加一个 counter 记录「以该节点为根的子树节点个数」（也可用 HashMap&lt;TreeNode,Integer>）；增删查改时不断更新受影响节点的 counter。
+- kthSmallest 用类似 Quick Select：比如左子树有 10 个、右子树 20 个，要找第 15 小，由「左 &lt; 中 ≤ 右」知一定在右边，直接去右边、跳过左边。
 - 时间复杂度 O(h)（从上到下最多走到叶子），平衡时 O(logn)，至少比 O(n) 好。
 - 评分：Strong Hire = 答出 follow up 算法且写出 kthSmallest 核心代码 bug-free（不用写增删查改，45 分钟写不完）；No Hire = 答不出 follow up；Strong No = 连第一问 inorder 都不会写。
 
@@ -2555,7 +2555,7 @@ class Solution:
 - 同向双指针 (same direction)：一前一后，前指针走过头为止。子类：滑动窗口 Sliding Window、快慢指针 Fast & Slow (链表判环/相交)。时间 O(n)。
 - 背向双指针 (back to back)：从中间往两边扩。前面课已讲过：Longest Palindromic Substring 的中心线枚举、Find K Closest Elements。
 - 何时想到双指针：暴力是 O(n²)/O(n log n) 想优化到 O(n)，或面试官直接要求 O(n)，极大概率就是双指针。归并排序里的 merge two sorted arrays、二分法本质上也算双指针。
-- 双重循环为何还是 O(n)：复杂度看最内层循环主体的执行次数，与有几重循环无关。内层的 start+=1 / end-=1 因为 start 只增不减、被 start<end 限制，最多累计执行 n 次 → 整体 O(n)。(独孤九剑·破鞭式)
+- 双重循环为何还是 O(n)：复杂度看最内层循环主体的执行次数，与有几重循环无关。内层的 start+=1 / end-=1 因为 start 只增不减、被 start&lt;end 限制，最多累计执行 n 次 → 整体 O(n)。(独孤九剑·破鞭式)
 - 其他 O(n) 算法：HashSet/HashMap 单次操作、Quick Select(均摊 n + n/2 + n/4 + … ≈ 2n)、单调栈、单调队列。注意讨论数据结构要说"单次操作"复杂度而非"操作 n 次"。
 - 四个复杂度维度：时间、空间、编程复杂度(写起来简不简单)、思维复杂度(想起来难不难)。
 - 关键名词：in place / constant space / O(1) memory / no extra memory 都指"无额外空间耗费"。
@@ -2585,7 +2585,7 @@ def isPalindrome(self, s):
 
 **复杂度**: 时间 O(n) / 空间 O(1)。
 
-- 三处 left<right 判断都不能省——内层 while 跳字符时可能越过 right，比较前还要再判一次。链表题同理：每次访问节点前都要判空/越界。
+- 三处 left&lt;right 判断都不能省——内层 while 跳字符时可能越过 right，比较前还要再判一次。链表题同理：每次访问节点前都要判空/越界。
 - 双指针只读不改，无需新建字符串，故 in place。
 
 
@@ -2707,7 +2707,7 @@ def twoSum6(self, nums, target):
 
 **复杂度**: 排序 O(n log n) + 扫描 O(n) = O(n log n) / O(1)。
 
-- 跳重的两个 while 一定要带 left<right 保护，否则越界 bug。
+- 跳重的两个 while 一定要带 left&lt;right 保护，否则越界 bug。
 - last_pair 写法代码更短(少两个 while)、更不易写错，但本质一样。
 - 问：能否先去重再做？ 不行。比如 [1,2,2,3] target=4，有 2+2 和 1+3 两组；去重成 [1,2,3] 就丢了 2+2。除非先单独判断 target/2 是否出现≥2次。
 - 用 set(nums) 一句话去重是 Python 便利之处(否则要手动循环进 HashSet 再取出)。
@@ -2777,7 +2777,7 @@ def triangleCount(self, S):
 
 **复杂度**: for O(n) × 双指针 O(n) = O(n²) / O(1)。
 
-- 暴力 + 二分(找第一个 < a+b 的位置)是 O(n² log n)，能过但面试官要 O(n²)。
+- 暴力 + 二分(找第一个 &lt; a+b 的位置)是 O(n² log n)，能过但面试官要 O(n²)。
 - 核心优化策略：发现方案要一个个数很慢时，批量累加 (right-left)，别每次 +=1。
 - 方案数到底 right-left 还是 +1：拿小例子下标数一遍即可确定(本课结论是 right-left)。
 - 本题不要求去重(C(4,3) 各算各的)；若要算去重方案不好做(批量累加会引入重复)。
@@ -2812,7 +2812,7 @@ def twoSum5(self, nums, target):       # 和 <= target 的配对数
 
 **题目**: 找两数之和最接近 target，返回最小差值(的绝对值)。F家(FB)极高频，常一口气面好几个变体。
 
-**思路**: 排序后双指针，每步都更新全局最小差 `min(diff, abs(sum-target))`；sum<target 则 left++(往大调)，否则 right--。3Sum Closest 就再 for 枚举一个 A，对剩下做 Two Sum Closest(降维)。
+**思路**: 排序后双指针，每步都更新全局最小差 `min(diff, abs(sum-target))`；sum&lt;target 则 left++(往大调)，否则 right--。3Sum Closest 就再 for 枚举一个 A，对剩下做 Two Sum Closest(降维)。
 
 ```python
 def twoSumClosest(self, nums, target):
@@ -2864,9 +2864,9 @@ for k in range(n):
 
 #### Q · Partition Array (LintCode 31, Medium) → 见 Algo.html 已有 "Template: partition array"
 
-**题目**: 给数组和 k，把 <k 的放左边、≥k 的放右边，返回分界点(第一个 ≥k 的下标)。是快速排序的一个步骤。
+**题目**: 给数组和 k，把 &lt;k 的放左边、≥k 的放右边，返回分界点(第一个 ≥k 的下标)。是快速排序的一个步骤。
 
-**思路**: 相向双指针。left/right 从两端，`while left<=right`；左指针找到一个不该在左边的(≥k)停，右指针找到不该在右边的(<k)停，swap，然后 left++、right--。结束时 left 指向右半部分第一个数。
+**思路**: 相向双指针。left/right 从两端，`while left<=right`；左指针找到一个不该在左边的(≥k)停，右指针找到不该在右边的(&lt;k)停，swap，然后 left++、right--。结束时 left 指向右半部分第一个数。
 
 ```python
 def partitionArray(self, nums, k):
@@ -2885,7 +2885,7 @@ def partitionArray(self, nums, k):
 
 **复杂度**: 时间 O(n) / 空间 O(1)。
 
-- 为什么 while left<=right 而非 <？ 用 <= 时，相等位置也走一遍 swap+移动，使 left 最终能跨过中点、指向右半部分第一个数；用 < 则 left==right 时不知该数属左属右，得在外面再加判断。partition 结果本身两种都对，差别在"分界点是否准确"。
+- 为什么 while left&lt;=right 而非 &lt;？ 用 &lt;= 时，相等位置也走一遍 swap+移动，使 left 最终能跨过中点、指向右半部分第一个数；用 &lt; 则 left==right 时不知该数属左属右，得在外面再加判断。partition 结果本身两种都对，差别在"分界点是否准确"。
 - Python swap 一句话 a,b=b,a(底层有 temp 暂存)；C++/Java 要三句。
 - in place 是这类题的硬约束——不许借新数组，所以必须 swap。
 
@@ -2894,7 +2894,7 @@ def partitionArray(self, nums, k):
 
 **题目**: 手写快排；Quick Select 求第 K 大/小(无序数组)。回国面试快排几乎必考。
 
-**思路**: Quick Select = 简化版快排：partition 后只递归 K 所在的一侧。**与 Partition Array 唯一区别**：快排里 pivot 处比较用**严格 < / >**(不带等号)，让等于 pivot 的数"既不属左也不属右"可来回丢，避免全相等数组退化(否则全是 1 时分不开 → O(n²))。
+**思路**: Quick Select = 简化版快排：partition 后只递归 K 所在的一侧。**与 Partition Array 唯一区别**：快排里 pivot 处比较用**严格 &lt; / >**(不带等号)，让等于 pivot 的数"既不属左也不属右"可来回丢，避免全相等数组退化(否则全是 1 时分不开 → O(n²))。
 
 ```python
 def quickSort(self, nums, start, end):
@@ -2917,7 +2917,7 @@ def quickSort(self, nums, start, end):
 
 **复杂度**: 快排均摊 O(n log n)、最坏 O(n²)(极难构造)；Quick Select 均摊 O(n)(n+n/2+n/4+…≈2n)。空间 O(1) in place。
 
-- 快排 vs Partition Array 比较符：partition 要求左<k、右≥k(带等号)；快排 pivot 两侧都用严格不等，把"等于"留作机动可左可右，保证大致平分。
+- 快排 vs Partition Array 比较符：partition 要求左&lt;k、右≥k(带等号)；快排 pivot 两侧都用严格不等，把"等于"留作机动可左可右，保证大致平分。
 - 快排实测比归并快：因为 in place，归并要额外腾挪空间(开/关空间也耗时)。
 
 
@@ -2961,7 +2961,7 @@ def sortColors(self, nums):
 
 **复杂度**: 一趟扫 O(n) / O(1)，one pass。
 
-- 关键陷阱：换 0 后 i++(因左边只会换来 0/1)；换 2 后 i 不动(右边换回的数可能是 0/1/2 还得重判)。循环用 i<=right 不是 i<n。
+- 关键陷阱：换 0 后 i++(因左边只会换来 0/1)；换 2 后 i 不动(右边换回的数可能是 0/1/2 还得重判)。循环用 i&lt;=right 不是 i&lt;n。
 - 另两种做法：counting sort(数个数再重盖，被题目禁)；partition 两次(先分 0 与 12，再分 1 与 2)，也 O(n) 但两趟。
 - 排序四维度：时间、空间(额外)、稳定性、是否基于比较。Quick/Heap sort 不稳定；插入/选择/冒泡稳定。基于比较的排序理论下界 O(n log n)；counting/bucket/radix sort 不基于比较可达 O(n)。
 
@@ -3031,14 +3031,14 @@ def moveZeroes(self, nums):
 #### 📌 第5章 核心要点 (must-remember)
 
 - 三类双指针：相向(两头→中间, Two Sum/Partition/Reverse)、同向(一前一后, 滑窗/快慢指针/Move Zeroes)、背向(中间→两头, 回文中心线/K Closest)。几乎都 O(n)。
-- 复杂度心法(破鞭式)：时间复杂度 = 最内层循环主体执行次数，与循环重数无关。双重循环里 left/right 单向移动、被 left<right 限制，累计 O(n)。
+- 复杂度心法(破鞭式)：时间复杂度 = 最内层循环主体执行次数，与循环重数无关。双重循环里 left/right 单向移动、被 left&lt;right 限制，累计 O(n)。
 - Two Sum 全家桶：已排序→双指针 O(n)；未排序要最优→HashMap；online→HashMap(插入有序数组是 O(n) 不是 log n！)。会了 Two Sum + 3Sum，其余变体都是小改。
 - 降维打击：3Sum/4Sum/3Sum Closest = for 枚举若干个，剩下做 Two Sum。K Sum 因 k 未知退化为 DFS(留搜索章)。
 - 批量累加优化：Triangle Count / Two Sum ≤≥ 计数，满足条件时一口气累加 (right-left) 个方案，别 +=1。这三题本质同一道。
 - 去重套路：排序后跳过相邻相同值(while 跳重 或 last_pair 比较)；外层 for 用 i>0 and nums[i]==nums[i-1]: continue。先去重再做会丢解(如 2+2)，慎用。
-- Partition 模板：while left<=right(用 <= 让 left 落到右半第一个)；左找该右移的、右找该左移的、swap、双移。in place 题必用 swap。
-- Partition Array vs 快排：前者带等号分界(左<k,右≥k)；快排两侧严格不等(等于 pivot 的数可来回丢)防全相等退化。Quick Select 均摊 O(n)；快排均摊 n log n、最坏 n²。
-- 三指针荷兰国旗(Sort Colors)：换 0 后 i++，换 2 后 i 不动，循环 i<=right，一趟 O(n)。
+- Partition 模板：while left&lt;=right(用 &lt;= 让 left 落到右半第一个)；左找该右移的、右找该左移的、swap、双移。in place 题必用 swap。
+- Partition Array vs 快排：前者带等号分界(左&lt;k,右≥k)；快排两侧严格不等(等于 pivot 的数可来回丢)防全相等退化。Quick Select 均摊 O(n)；快排均摊 n log n、最坏 n²。
+- 三指针荷兰国旗(Sort Colors)：换 0 后 i++，换 2 后 i 不动，循环 i&lt;=right，一趟 O(n)。
 - Rainbow Sort O(n log k)：对颜色范围二分(归并味)+ 每层 partition(快排味)，log k 层每层 O(n)。
 - 排序四维度：时间/额外空间/稳定性/是否基于比较。基于比较下界 O(n log n)；counting/bucket/radix 不比较可 O(n)。快排/堆排不稳定，插入/选择/冒泡稳定。
 - Move Zeroes 写最少：保序→同向双指针覆盖法(不 swap)+末尾补 0；不保序→partition。面试问的是"写操作次数"，不是时间复杂度。
@@ -3107,7 +3107,7 @@ def dfs(self, candidates, target, start, combination, results):
 **复杂度**: time O(答案个数 × n)（与 2ⁿ 相关）；space O(n) 递归深度。
 
 - 「减 target」比「累加 sum」好：少一个参数；累加需额外参数或每次 sum(combination)（O(n) 更慢）。
-- 剪枝可写在循环里 (if candidates[i]<=target) 或写在出口处 (if target<0: return)，看个人习惯，作者爱写在出口。
+- 剪枝可写在循环里 (if candidates[i]&lt;=target) 或写在出口处 (if target&lt;0: return)，看个人习惯，作者爱写在出口。
 - 对 list 用 append/pop（O(1)） 做回溯，别用「拼新 list」（O(n) 重新构造，不划算）。
 
 
@@ -3669,7 +3669,7 @@ def nthUglyNumber(n):
 **题目**: 给 n 个点和一个原点 origin，求离 origin 最近的 k 个点。
 
 **思路**: 离线题（数据一次给全，直接 return 结果）。O(n) 把每个点转成「到 origin 的距离」→ 退化为「在数组中求 top k smallest」。
-**核心套路：Quick Select**（来自 Two Pointers 那节课的课后题，类快排）。先 partition 让数组「整体有序」（左边整体 < 右边），带着 k 只往需要的一侧递归 → **Average O(n)** 找到第 k 小的数。然后扫一遍把「< 第 k 小」的放进结果，不够 k 个再补「= 第 k 小」的，最后排序。
+**核心套路：Quick Select**（来自 Two Pointers 那节课的课后题，类快排）。先 partition 让数组「整体有序」（左边整体 &lt; 右边），带着 k 只往需要的一侧递归 → **Average O(n)** 找到第 k 小的数。然后扫一遍把「&lt; 第 k 小」的放进结果，不够 k 个再补「= 第 k 小」的，最后排序。
 
 ```cpp
 // 离线 top-k-smallest 套路（伪码）
@@ -3684,7 +3684,7 @@ def nthUglyNumber(n):
 **复杂度**: O(n + k log k)；k≈n 时退化为 O(n log n)。
 
 - K Closest Points 实际比较距离时按 (距离, x, y) 排序保证稳定/确定的输出顺序。
-- 「<」用严格小于的原因：等于第 k 小的可能有多个，先收严格小于的再补，保证恰好 k 个且都是 top k smallest。
+- 「&lt;」用严格小于的原因：等于第 k 小的可能有多个，先收严格小于的再补，保证恰好 k 个且都是 top k smallest。
 
 
 #### Q · Top K Largest Number II (LintCode #545, Medium) — 在线 Top K
@@ -3790,7 +3790,7 @@ class Solution:
 - 分治 vs DP 的唯一分界线：分治分出来的左右两半没有交集/没有重复子问题（如排序、二叉树）；一旦左右子问题有重叠（重复运算），就该上 DP。数字三角形向左走和向右走的两个三角形有交集 → 重复运算 → DP。
 - 记忆化搜索 (Memoization Search)：把函数的计算结果存下来，下次用同样参数访问时直接返回缓存结果，避免重复运算。注意拼写是 Memoization（没有 r），不是 Memorization。
 - 记忆化搜索 = DP：记忆化搜索是 DP 的一种「实现方式」（用搜索/递归实现），所以记忆化搜索就是 DP。但 DP 还有另一种实现 —— 多重循环 + 数组（自底向上），下一节课讲。
-- 类比 cache：记忆化和系统设计里的 cache 很像。cache 两大作用：(1) 让慢的存储介质访问更快（L1/L2 < 内存 < 硬盘 < 网络，相对而言快的就是慢的的 cache）；(2) 算过的东西不想再算一遍 → 把计算结果存下来。记忆化用的是第二种。
+- 类比 cache：记忆化和系统设计里的 cache 很像。cache 两大作用：(1) 让慢的存储介质访问更快（L1/L2 &lt; 内存 &lt; 硬盘 &lt; 网络，相对而言快的就是慢的的 cache）；(2) 算过的东西不想再算一遍 → 把计算结果存下来。记忆化用的是第二种。
 - 动态规划子类型很多（约 10 种）：区间型、背包型、前缀型、划分型、双序列型、博弈型、树形、坐标型、接龙型、矩阵型… 国内面试几乎家家考 DP，且一半题是 DP；Google / 图森 也爱考 DP。
 
 
@@ -4327,7 +4327,7 @@ def longest_increasing_subsequence(nums):
 
 **复杂度**：时间 O(n²) / 空间 O(n)。
 
-- 四要素：状态 dp[i]=站在 i 的最长上升序列长；方程 dp[i]=max{dp[j]+1 | j<i 且 nums[j]<nums[i]}；初始化 dp[0..n-1]=1；答案 max(dp[0..n-1]) (终点任意，写 dp[n-1] 是错的)。
+- 四要素：状态 dp[i]=站在 i 的最长上升序列长；方程 dp[i]=max{dp[j]+1 | j&lt;i 且 nums[j]&lt;nums[i]}；初始化 dp[0..n-1]=1；答案 max(dp[0..n-1]) (终点任意，写 dp[n-1] 是错的)。
 - 存在 O(n log n) 二分法解 (看似与二分无关的题里用二分)，非必须；面试 O(n²) 通常可过。
 - 决策层循环 = 内层 (枚举前驱 j、试每种可能)；阶段层循环 = 外层 (按固定方向一格格往前推)。
 
